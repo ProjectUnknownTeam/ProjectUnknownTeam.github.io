@@ -97,7 +97,7 @@ for route in ROUTES:
     titles.add(doc.title)
     if route['kind'] == 'home':
         games = [route['game']] if route['game'] else list(CONFIG['games'])
-        expected_links = {CONFIG['games'][g][key] for g in games for key in ['googlePlay','appStore']}
+        expected_links = {CONFIG['games'][g][key] for g in games for key in ['googlePlay','appStore'] if CONFIG['games'][g].get(key)}
         check({a['href'] for a in doc.downloads} == expected_links, f'{name}: download destination mismatch')
         check(all(a.get('aria-label') and not a.get('aria-disabled') for a in doc.downloads), f'{name}: inaccessible download button')
         graph = doc.schemas[0][0]['@graph']
@@ -125,6 +125,13 @@ for lang in ('','ko/'):
     for body in (p,w):
         check('Game Center' in body and 'Google Play Games' in body, 'Platform disclosures')
         check('Unity IAP' in body or 'Unity In-App Purchasing' in body, 'Purchase SDK disclosure')
+for lang in ('','ko/'):
+    s = (ROOT/f'{lang}sky-spell-duel/privacy/index.html').read_text()
+    check(CONFIG['games']['sky-spell-duel']['packageName'] in s, 'Sky Spell app identity')
+    for term in ('AdMob','UMP','Unity In-App Purchasing','Epic Online Services','App Tracking Transparency' if not lang else '앱 추적 투명성'):
+        check(term in s, f'Sky Spell disclosure: {term}')
+    check(f'datetime="{CONFIG["games"]["sky-spell-duel"]["policyUpdated"]}"' in s, 'Sky Spell policy date')
+    check('Game Center' not in s and 'Google Play Games' not in s, 'Sky Spell has no platform leaderboards')
 ads = f"google.com, {CONFIG['publisherId']}, DIRECT, f08c47fec0942fa0\n"
 check((ROOT/'app-ads.txt').read_text() == ads, 'Root app-ads.txt exact publisher')
 check((ROOT/'.nojekyll').exists(), 'Static Pages marker')

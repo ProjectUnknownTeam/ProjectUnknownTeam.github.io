@@ -16,7 +16,7 @@ export function structuredData({config, lang, kind, game, title, description, ca
     const gameId = `${new URL(`${game}/`,base)}#game`;
     page.mainEntity = {'@id':gameId};
     graph.push({'@type':'VideoGame','@id':gameId,name:info.name,url:gameUrl(game),description,
-      image:new URL(`assets/${game === 'waddle-rush' ? 'waddle' : 'push-burst'}-feature.png`,base).href,
+      image:new URL(`assets/${info.asset}-feature.png`,base).href,
       genre:info.genre, gamePlatform:['Android','iOS'], publisher:{'@id':organization['@id']},
       identifier:{'@type':'PropertyValue',propertyID:'Android package name',value:info.packageName},
       sameAs:[info.googlePlay,info.appStore].filter(Boolean)});

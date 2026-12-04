@@ -16,7 +16,8 @@
       "appStore": "https://apps.apple.com/app/id6824529895",
       "genre": [
         "Puzzle"
-      ]
+      ],
+      "asset": "push-burst"
     },
     "waddle-rush": {
       "name": "Waddle Survival",
@@ -28,6 +29,16 @@
       "genre": [
         "Arcade",
         "Survival"
+      ],
+      "asset": "waddle"
+    },
+    "sky-spell-duel": {
+      "name": "Sky Spell Duel",
+      "packageName": "com.projectunknown.skyspell",
+      "asset": "sky-spell",
+      "policyUpdated": "2026-12-04",
+      "genre": [
+        "Action"
       ]
     }
   },

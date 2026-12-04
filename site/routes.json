@@ -70,6 +70,27 @@
     "noindex": true
   },
   {
+    "file": "sky-spell-duel/index.html",
+    "lang": "en",
+    "kind": "home",
+    "game": "sky-spell-duel",
+    "noindex": false
+  },
+  {
+    "file": "sky-spell-duel/support/index.html",
+    "lang": "en",
+    "kind": "support",
+    "game": "sky-spell-duel",
+    "noindex": false
+  },
+  {
+    "file": "sky-spell-duel/privacy/index.html",
+    "lang": "en",
+    "kind": "privacy",
+    "game": "sky-spell-duel",
+    "noindex": true
+  },
+  {
     "file": "ko/index.html",
     "lang": "ko",
     "kind": "home",
@@ -137,6 +158,27 @@
     "lang": "ko",
     "kind": "privacy",
     "game": "waddle-rush",
+    "noindex": true
+  },
+  {
+    "file": "ko/sky-spell-duel/index.html",
+    "lang": "ko",
+    "kind": "home",
+    "game": "sky-spell-duel",
+    "noindex": false
+  },
+  {
+    "file": "ko/sky-spell-duel/support/index.html",
+    "lang": "ko",
+    "kind": "support",
+    "game": "sky-spell-duel",
+    "noindex": false
+  },
+  {
+    "file": "ko/sky-spell-duel/privacy/index.html",
+    "lang": "ko",
+    "kind": "privacy",
+    "game": "sky-spell-duel",
     "noindex": true
   }
 ]

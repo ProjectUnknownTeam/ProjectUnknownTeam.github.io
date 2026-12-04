@@ -18,11 +18,16 @@ function relative(file, target) { return path.posix.relative(path.posix.dirname(
 function url(file) { return new URL(file.replace(/index\.html$/, ''), config.baseUrl).href; }
 function write(file, value) { const target = path.join(root, file); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, value.trimEnd().split('\n').map(line=>line.trimEnd()).join('\n')+'\n'); }
 function anchor(file, target, text, extra = '') { return `<a href="${esc(relative(file, target))}"${extra}>${text}</a>`; }
-const gameAsset = id => id === 'waddle-rush' ? 'waddle' : 'push-burst';
+const gameAsset = id => config.games[id].asset;
+// Hub label keys in common[lang].home and common[lang].privacy.
+const labelKey = { 'push-burst':'push', 'waddle-rush':'waddle', 'sky-spell-duel':'sky' };
+// Hero art: Waddle has a full character illustration; the others show their app icon.
+const heroArt = id => id === 'waddle-rush' ? { src:'assets/waddle-penguin.png', size:1280, style:'' } : { src:`assets/${gameAsset(id)}-icon.png`, size:512, style:id === 'push-burst' ? ' push' : ' icon' };
 
 function downloads(lang, game) {
   const info = config.games[game];
   const labels = games[game][lang].home;
+  if (!info.googlePlay && !info.appStore) return `<p class="availability">${esc(labels.availability)}</p>`;
   const stores = [['googlePlay','Google Play',lang === 'ko' ? 'Android 다운로드' : 'Get it on',labels.playStore],['appStore','App Store',lang === 'ko' ? 'iPhone · iPad 다운로드' : 'Download on the',labels.appStore]];
   return `<div class="store-buttons" role="group" aria-label="${esc(info.name)} ${lang === 'ko' ? '다운로드' : 'downloads'}">${stores.filter(([key])=>info[key]).map(([key,name,hint,label])=>`<a class="store-button" href="${esc(info[key])}" aria-label="${esc(info.name+' — '+label)}"><span>${esc(hint)}</span><strong>${name}</strong></a>`).join('')}</div>`;
 }
@@ -97,17 +102,17 @@ function gameCards(lang, file, type = 'home') {
   return `<div class="${type === 'home' ? 'game-grid' : 'policy-links'}">${Object.keys(config.games).map(id => {
     const asset = gameAsset(id);
     const name = config.games[id].name;
-    if (type !== 'home') return `<article class="policy-card"><img src="${relative(file, `assets/${asset}-icon.png`)}" width="64" height="64" alt=""><h2>${esc(name)}</h2><p>${esc(c.privacy[id === 'push-burst' ? 'push' : 'waddle'])}</p>${anchor(file, route(lang, `${id}/${type}`), esc(type === 'privacy' ? c.privacy.link : c.home.support), ' class="button secondary"')}</article>`;
-    return `<article class="game-card">${anchor(file, route(lang, id), `<img src="${relative(file, `assets/${asset}-feature.png`)}" alt="${esc(name)}" width="1024" height="500">`)}<div class="game-card-copy"><p class="card-type">${esc(c.home[id === 'push-burst' ? 'pushType' : 'waddleType'])}</p><h2>${esc(name)}</h2><p>${esc(c.home[id === 'push-burst' ? 'pushBody' : 'waddleBody'])}</p>${downloads(lang,id)}<div class="button-row">${anchor(file, route(lang, id), esc(c.home.view), ' class="button"')}${anchor(file, route(lang, `${id}/support`), esc(c.home.support), ' class="text-link"')}</div></div></article>`;
+    if (type !== 'home') return `<article class="policy-card"><img src="${relative(file, `assets/${asset}-icon.png`)}" width="64" height="64" alt=""><h2>${esc(name)}</h2><p>${esc(c.privacy[labelKey[id]])}</p>${anchor(file, route(lang, `${id}/${type}`), esc(type === 'privacy' ? c.privacy.link : c.home.support), ' class="button secondary"')}</article>`;
+    return `<article class="game-card">${anchor(file, route(lang, id), `<img src="${relative(file, `assets/${asset}-feature.png`)}" alt="${esc(name)}" width="1024" height="500">`)}<div class="game-card-copy"><p class="card-type">${esc(c.home[labelKey[id]+'Type'])}</p><h2>${esc(name)}</h2><p>${esc(c.home[labelKey[id]+'Body'])}</p>${downloads(lang,id)}<div class="button-row">${anchor(file, route(lang, id), esc(c.home.view), ' class="button"')}${anchor(file, route(lang, `${id}/support`), esc(c.home.support), ' class="text-link"')}</div></div></article>`;
   }).join('')}</div>`;
 }
 function heading(data) { return `<header class="page-heading"><p class="eyebrow">${esc(data.eyebrow)}</p><h1>${esc(data.title)}</h1><div class="intro">${data.intro}</div></header>`; }
 function contact(lang, data) { return `<section class="contact"><div><h2>${esc(data.contact)}</h2><a class="email" href="mailto:${esc(config.email)}">${esc(config.email)}</a></div><div><p>${esc(data.contactBody)}</p>${data.safety ? `<p class="small">${esc(data.safety)}</p>` : ''}</div></section>`; }
-function legal(lang, file, data) {
+function legal(lang, file, data, updated = config.updated) {
   const c = common[lang];
-  const dated = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', { dateStyle:'long', timeZone:'UTC' }).format(new Date(`${config.updated}T00:00:00Z`));
+  const dated = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', { dateStyle:'long', timeZone:'UTC' }).format(new Date(`${updated}T00:00:00Z`));
   const notice = config.legalReviewComplete ? '' : `<aside class="review-note" role="note">${esc(c.review)}</aside>`;
-  return `${heading(data)}<p class="small">${esc(c.updated)}: <time datetime="${config.updated}">${dated}</time>${config.legalReviewComplete ? '' : ` · ${esc(c.effective)}`}</p>${notice}<div class="document-layout"><nav class="contents" aria-label="${esc(c.contents)}"><p>${esc(c.contents)}</p><ol>${data.sections.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ol></nav><article class="article">${data.summary ? `<aside class="policy-summary"><h2>${esc(data.summaryTitle)}</h2><p>${esc(data.summary)}</p></aside>` : ''}${data.sections.map(([id,title,body], i) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${i + 1}. ${esc(title)}</h2>${body}</section>`).join('')}<p class="back-top"><a href="#top">${esc(c.backTop)}</a></p></article></div>`;
+  return `${heading(data)}<p class="small">${esc(c.updated)}: <time datetime="${updated}">${dated}</time>${config.legalReviewComplete ? '' : ` · ${esc(c.effective)}`}</p>${notice}<div class="document-layout"><nav class="contents" aria-label="${esc(c.contents)}"><p>${esc(c.contents)}</p><ol>${data.sections.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ol></nav><article class="article">${data.summary ? `<aside class="policy-summary"><h2>${esc(data.summaryTitle)}</h2><p>${esc(data.summary)}</p></aside>` : ''}${data.sections.map(([id,title,body], i) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${i + 1}. ${esc(title)}</h2>${body}</section>`).join('')}<p class="back-top"><a href="#top">${esc(c.backTop)}</a></p></article></div>`;
 }
 
 for (const lang of languages) {
@@ -125,11 +130,11 @@ for (const lang of languages) {
     const h = g.home;
     const info = config.games[game];
     file = route(lang, game);
-    page({ lang, file, kind:'home', game, ...h, body:`<section class="hero"><div><p class="eyebrow">${esc(h.eyebrow)}</p><h1>${h.headline}</h1><p class="intro">${esc(h.intro)}</p>${downloads(lang,game)}<div class="button-row"><a class="button" href="#discover">${esc(h.discover)}</a>${anchor(file,route(lang,`${game}/support`),esc(h.help),' class="text-link"')}</div></div><figure class="hero-art${game === 'push-burst' ? ' push' : ''}"><img src="${relative(file,game === 'waddle-rush' ? 'assets/waddle-penguin.png' : 'assets/push-burst-icon.png')}" width="${game === 'waddle-rush' ? '1280' : '512'}" height="${game === 'waddle-rush' ? '1280' : '512'}" alt="${esc(h.artAlt)}" fetchpriority="high">${h.sticker ? `<span class="sticker" aria-hidden="true">${h.sticker}</span>` : ''}</figure></section><section id="discover" class="features"><div><p class="eyebrow">${esc(h.sectionLabel)}</p><h2>${h.sectionTitle}</h2><p>${esc(h.sectionIntro)}</p><p class="feature-note">${esc(h.note)}</p></div><div>${h.features.map(([n,title,body])=>`<article class="feature"><span class="feature-number" aria-hidden="true">${n}</span><div><h3>${esc(title)}</h3><p>${esc(body)}</p></div></article>`).join('')}</div></section><section class="help-banner"><div><h2>${esc(h.supportTitle)}</h2><p>${esc(h.supportBody)}</p></div>${anchor(file,route(lang,`${game}/support`),esc(h.supportLink),' class="button"')}</section>` });
+    page({ lang, file, kind:'home', game, ...h, body:`<section class="hero"><div><p class="eyebrow">${esc(h.eyebrow)}</p><h1>${h.headline}</h1><p class="intro">${esc(h.intro)}</p>${downloads(lang,game)}<div class="button-row"><a class="button" href="#discover">${esc(h.discover)}</a>${anchor(file,route(lang,`${game}/support`),esc(h.help),' class="text-link"')}</div></div><figure class="hero-art${heroArt(game).style}"><img src="${relative(file,heroArt(game).src)}" width="${heroArt(game).size}" height="${heroArt(game).size}" alt="${esc(h.artAlt)}" fetchpriority="high">${h.sticker ? `<span class="sticker" aria-hidden="true">${h.sticker}</span>` : ''}</figure></section><section id="discover" class="features"><div><p class="eyebrow">${esc(h.sectionLabel)}</p><h2>${h.sectionTitle}</h2><p>${esc(h.sectionIntro)}</p><p class="feature-note">${esc(h.note)}</p></div><div>${h.features.map(([n,title,body])=>`<article class="feature"><span class="feature-number" aria-hidden="true">${n}</span><div><h3>${esc(title)}</h3><p>${esc(body)}</p></div></article>`).join('')}</div></section><section class="help-banner"><div><h2>${esc(h.supportTitle)}</h2><p>${esc(h.supportBody)}</p></div>${anchor(file,route(lang,`${game}/support`),esc(h.supportLink),' class="button"')}</section>` });
     file = route(lang, `${game}/support`);
     page({ lang, file, kind:'support', game, title:`${config.games[game].name} · ${c.nav.support}`, description:g.support.description, body:`${heading(g.support)}${contact(lang,g.support)}<section class="faq"><h2>${esc(g.support.faqTitle)}</h2>${g.support.questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>` });
     file = route(lang, `${game}/privacy`);
-    page({ lang, file, kind:'privacy', game, title:`${config.games[game].name} · ${g.privacy.title}`, description:g.privacy.description, noindex:!config.legalReviewComplete, body:legal(lang,file,g.privacy) });
+    page({ lang, file, kind:'privacy', game, title:`${config.games[game].name} · ${g.privacy.title}`, description:g.privacy.description, noindex:!config.legalReviewComplete, body:legal(lang,file,g.privacy,info.policyUpdated || config.updated) });
   }
 }
 // The old live URL has always meant Push Burst. Keep a full readable policy at it,

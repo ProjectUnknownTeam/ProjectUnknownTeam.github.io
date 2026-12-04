@@ -81,6 +81,10 @@ html[lang='ko'] .eyebrow { letter-spacing: .06em; font-size: .88rem; }
 .hero-art.push { padding: 25px; }
 .hero-art.push:before { background: #eee3f6; inset: 6%; }
 .hero-art.push img { width: min(100%, 400px); margin-inline: auto; border-radius: 25%; transform: rotate(5deg); }
+.hero-art.icon { padding: 25px; }
+.hero-art.icon:before { background: #dfeaf8; inset: 6%; }
+.hero-art.icon img { width: min(100%, 400px); margin-inline: auto; border-radius: 25%; transform: rotate(-4deg); }
+.availability { margin: 18px 0 0; color: var(--muted); font-weight: 650; }
 .hero .small { margin: 22px 0 0; }
 .small { font-size: .9rem; color: var(--muted); line-height: 1.7; }
 .game-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 24px; font-size: .9rem; }
@@ -169,7 +173,7 @@ details p { color: var(--muted); margin-bottom: 24px; max-width: 750px; overflow
   .hero h1 { font-size: clamp(2.65rem, 9.7vw, 3.8rem); }
   .hero .intro { font-size: 1.04rem; }
   .hero-art { margin: 18px auto 0; width: min(100%, 390px); }
-  .hero-art.push { margin-top: 40px; }
+  .hero-art.push, .hero-art.icon { margin-top: 40px; }
   .hero-art .sticker { right: 4%; top: 4%; }
   .hero .button-row { gap: 10px 18px; }
   .button { padding: 14px 20px; }
