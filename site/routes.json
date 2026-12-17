@@ -91,6 +91,27 @@
     "noindex": true
   },
   {
+    "file": "knock-dash/index.html",
+    "lang": "en",
+    "kind": "home",
+    "game": "knock-dash",
+    "noindex": false
+  },
+  {
+    "file": "knock-dash/support/index.html",
+    "lang": "en",
+    "kind": "support",
+    "game": "knock-dash",
+    "noindex": false
+  },
+  {
+    "file": "knock-dash/privacy/index.html",
+    "lang": "en",
+    "kind": "privacy",
+    "game": "knock-dash",
+    "noindex": true
+  },
+  {
     "file": "ko/index.html",
     "lang": "ko",
     "kind": "home",
@@ -179,6 +200,27 @@
     "lang": "ko",
     "kind": "privacy",
     "game": "sky-spell-duel",
+    "noindex": true
+  },
+  {
+    "file": "ko/knock-dash/index.html",
+    "lang": "ko",
+    "kind": "home",
+    "game": "knock-dash",
+    "noindex": false
+  },
+  {
+    "file": "ko/knock-dash/support/index.html",
+    "lang": "ko",
+    "kind": "support",
+    "game": "knock-dash",
+    "noindex": false
+  },
+  {
+    "file": "ko/knock-dash/privacy/index.html",
+    "lang": "ko",
+    "kind": "privacy",
+    "game": "knock-dash",
     "noindex": true
   }
 ]

@@ -20,7 +20,7 @@ function write(file, value) { const target = path.join(root, file); fs.mkdirSync
 function anchor(file, target, text, extra = '') { return `<a href="${esc(relative(file, target))}"${extra}>${text}</a>`; }
 const gameAsset = id => config.games[id].asset;
 // Hub label keys in common[lang].home and common[lang].privacy.
-const labelKey = { 'push-burst':'push', 'waddle-rush':'waddle', 'sky-spell-duel':'sky' };
+const labelKey = { 'push-burst':'push', 'waddle-rush':'waddle', 'sky-spell-duel':'sky', 'knock-dash':'knock' };
 // Hero art: Waddle has a full character illustration; the others show their app icon.
 const heroArt = id => id === 'waddle-rush' ? { src:'assets/waddle-penguin.png', size:1280, style:'' } : { src:`assets/${gameAsset(id)}-icon.png`, size:512, style:id === 'push-burst' ? ' push' : ' icon' };
 

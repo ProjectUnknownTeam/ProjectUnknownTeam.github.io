@@ -40,6 +40,16 @@
       "genre": [
         "Action"
       ]
+    },
+    "knock-dash": {
+      "name": "Knock Dash",
+      "packageName": "com.projectunknown.ddokddoktwi.game",
+      "asset": "knock-dash",
+      "policyUpdated": "2026-12-17",
+      "genre": [
+        "Music",
+        "Rhythm"
+      ]
     }
   },
   "marketingUpdated": "2026-10-31"

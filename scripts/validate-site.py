@@ -132,6 +132,14 @@ for lang in ('','ko/'):
         check(term in s, f'Sky Spell disclosure: {term}')
     check(f'datetime="{CONFIG["games"]["sky-spell-duel"]["policyUpdated"]}"' in s, 'Sky Spell policy date')
     check('Game Center' not in s and 'Google Play Games' not in s, 'Sky Spell has no platform leaderboards')
+for lang in ('','ko/'):
+    k = (ROOT/f'{lang}knock-dash/privacy/index.html').read_text()
+    check(CONFIG['games']['knock-dash']['packageName'] in k, 'Knock Dash app identity')
+    for term in ('Unity Gaming Services','Engine Diagnostics','Unity Mobile Notifications'):
+        check(term in k, f'Knock Dash disclosure: {term}')
+    check(f'datetime="{CONFIG["games"]["knock-dash"]["policyUpdated"]}"' in k, 'Knock Dash policy date')
+    for term in ('AdMob','Unity IAP','In-App Purchasing','Game Center','Google Play Games','Epic Online Services'):
+        check(term not in k, f'Knock Dash must not claim {term}')
 ads = f"google.com, {CONFIG['publisherId']}, DIRECT, f08c47fec0942fa0\n"
 check((ROOT/'app-ads.txt').read_text() == ads, 'Root app-ads.txt exact publisher')
 check((ROOT/'.nojekyll').exists(), 'Static Pages marker')

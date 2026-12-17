@@ -1,16 +1,16 @@
 # ProjectUnknown — game website
 
-Push Burst, Waddle Rush, Sky Spell Duel의 게임 소개·고객지원·게임별 개인정보처리방침, 공통 이용약관입니다. 한국어/English 정적 HTML이며 앱·Unity·JavaScript 없이 동작합니다.
+Push Burst, Waddle Rush, Sky Spell Duel, Knock Dash(똑똑튀)의 게임 소개·고객지원·게임별 개인정보처리방침, 공통 이용약관입니다. 한국어/English 정적 HTML이며 앱·Unity·JavaScript 없이 동작합니다.
 
 ## 스토어에 사용할 URL
 
-| 용도 | Push Burst | Waddle Rush | Sky Spell Duel |
-|---|---|---|---|
-| 소개/개발자 웹사이트 | https://projectunknownteam.github.io/push-burst/ | https://projectunknownteam.github.io/waddle-rush/ | https://projectunknownteam.github.io/sky-spell-duel/ |
-| 지원 | https://projectunknownteam.github.io/push-burst/support/ | https://projectunknownteam.github.io/waddle-rush/support/ | https://projectunknownteam.github.io/sky-spell-duel/support/ |
-| 개인정보 | https://projectunknownteam.github.io/push-burst/privacy/ | https://projectunknownteam.github.io/waddle-rush/privacy/ | https://projectunknownteam.github.io/sky-spell-duel/privacy/ |
+| 용도 | Push Burst | Waddle Rush | Sky Spell Duel | Knock Dash |
+|---|---|---|---|---|
+| 소개/개발자 웹사이트 | https://projectunknownteam.github.io/push-burst/ | https://projectunknownteam.github.io/waddle-rush/ | https://projectunknownteam.github.io/sky-spell-duel/ | https://projectunknownteam.github.io/knock-dash/ |
+| 지원 | https://projectunknownteam.github.io/push-burst/support/ | https://projectunknownteam.github.io/waddle-rush/support/ | https://projectunknownteam.github.io/sky-spell-duel/support/ | https://projectunknownteam.github.io/knock-dash/support/ |
+| 개인정보 | https://projectunknownteam.github.io/push-burst/privacy/ | https://projectunknownteam.github.io/waddle-rush/privacy/ | https://projectunknownteam.github.io/sky-spell-duel/privacy/ | https://projectunknownteam.github.io/knock-dash/privacy/ |
 
-공통 약관: https://projectunknownteam.github.io/terms/ (현재 Push Burst·Waddle Rush만 적용 대상). Sky Spell Duel은 스토어 링크가 없어 출시 준비 문구를 표시하며, 개인정보처리방침 수정일은 `config.json`의 `policyUpdated`를 사용합니다. 한국어는 도메인 다음에 `/ko/`를 붙입니다. `app-ads.txt`는 도메인 루트에 유지합니다.
+공통 약관: https://projectunknownteam.github.io/terms/ (현재 Push Burst·Waddle Rush만 적용 대상). Sky Spell Duel·Knock Dash는 스토어 링크가 없어 출시 준비 문구를 표시하며, 개인정보처리방침 수정일은 `config.json`의 `policyUpdated`를 사용합니다. 한국어는 도메인 다음에 `/ko/`를 붙입니다. `app-ads.txt`는 도메인 루트에 유지합니다.
 
 기존 `/privacy.html`은 Push Burst 방침 전문을 계속 제공합니다. 자동 이동·JavaScript에 의존하지 않습니다. 이전 앱의 링크는 깨지지 않으며 다음 Push Burst 업데이트 때 새 URL을 사용할 수 있습니다. 루트 `/`는 두 게임의 허브입니다. 앱 식별자·연락처·데이터 처리 대상이 명확하도록 개인정보 페이지는 게임별로 구분하고 공통 처리 조항은 소스로 공유합니다.
 
@@ -19,7 +19,7 @@ Push Burst, Waddle Rush, Sky Spell Duel의 게임 소개·고객지원·게임�
 - 설정: `site/config.json` (두 게임의 Google Play·App Store 주소와 소개 페이지 갱신일).
 - 다운로드: 메인 게임 카드와 각 게임 소개 상단에 두 스토어의 직접 링크를 표시합니다. 사용자 요청에 따라 iOS 심사 중에도 App Store 링크를 활성화합니다.
 - SEO: `site/seo.mjs`의 Organization/WebSite/WebPage/VideoGame/BreadcrumbList, 페이지별 제목·설명, canonical·한국어/영어 hreflang, 공유 미리보기, robots.txt와 사이트맵을 생성합니다. 평점·리뷰·출시일은 추정해서 넣지 않습니다. SEO 변경은 법률 페이지의 검토 상태를 변경하지 않습니다.
-- 콘텐츠: `site/content.mjs`, `site/waddle-content.mjs`, `site/sky-spell-content.mjs`, `site/platform-disclosures.mjs`.
+- 콘텐츠: `site/content.mjs`, `site/waddle-content.mjs`, `site/sky-spell-content.mjs`, `site/knock-dash-content.mjs`, `site/platform-disclosures.mjs`.
 - 스타일: `site/site.css`. 그림은 두 게임 저장소의 기존 정식 소개 이미지·아이콘입니다. 새 유료 자산이나 외부 폰트·스크립트는 사용하지 않습니다.
 - `node scripts/build-site.mjs`
 - `python3 scripts/validate-site.py`
