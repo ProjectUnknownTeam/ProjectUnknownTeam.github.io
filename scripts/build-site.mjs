@@ -108,11 +108,12 @@ function gameCards(lang, file, type = 'home') {
 }
 function heading(data) { return `<header class="page-heading"><p class="eyebrow">${esc(data.eyebrow)}</p><h1>${esc(data.title)}</h1><div class="intro">${data.intro}</div></header>`; }
 function contact(lang, data) { return `<section class="contact"><div><h2>${esc(data.contact)}</h2><a class="email" href="mailto:${esc(config.email)}">${esc(config.email)}</a></div><div><p>${esc(data.contactBody)}</p>${data.safety ? `<p class="small">${esc(data.safety)}</p>` : ''}</div></section>`; }
-function legal(lang, file, data, updated = config.updated) {
+// reviewed: a game can mark its own policy reviewed (games[id].legalReviewComplete) without changing the others.
+function legal(lang, file, data, updated = config.updated, reviewed = config.legalReviewComplete) {
   const c = common[lang];
   const dated = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', { dateStyle:'long', timeZone:'UTC' }).format(new Date(`${updated}T00:00:00Z`));
-  const notice = config.legalReviewComplete ? '' : `<aside class="review-note" role="note">${esc(c.review)}</aside>`;
-  return `${heading(data)}<p class="small">${esc(c.updated)}: <time datetime="${updated}">${dated}</time>${config.legalReviewComplete ? '' : ` · ${esc(c.effective)}`}</p>${notice}<div class="document-layout"><nav class="contents" aria-label="${esc(c.contents)}"><p>${esc(c.contents)}</p><ol>${data.sections.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ol></nav><article class="article">${data.summary ? `<aside class="policy-summary"><h2>${esc(data.summaryTitle)}</h2><p>${esc(data.summary)}</p></aside>` : ''}${data.sections.map(([id,title,body], i) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${i + 1}. ${esc(title)}</h2>${body}</section>`).join('')}<p class="back-top"><a href="#top">${esc(c.backTop)}</a></p></article></div>`;
+  const notice = reviewed ? '' : `<aside class="review-note" role="note">${esc(c.review)}</aside>`;
+  return `${heading(data)}<p class="small">${esc(c.updated)}: <time datetime="${updated}">${dated}</time>${reviewed ? '' : ` · ${esc(c.effective)}`}</p>${notice}<div class="document-layout"><nav class="contents" aria-label="${esc(c.contents)}"><p>${esc(c.contents)}</p><ol>${data.sections.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ol></nav><article class="article">${data.summary ? `<aside class="policy-summary"><h2>${esc(data.summaryTitle)}</h2><p>${esc(data.summary)}</p></aside>` : ''}${data.sections.map(([id,title,body], i) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${i + 1}. ${esc(title)}</h2>${body}</section>`).join('')}<p class="back-top"><a href="#top">${esc(c.backTop)}</a></p></article></div>`;
 }
 
 for (const lang of languages) {
@@ -134,7 +135,7 @@ for (const lang of languages) {
     file = route(lang, `${game}/support`);
     page({ lang, file, kind:'support', game, title:`${config.games[game].name} · ${c.nav.support}`, description:g.support.description, body:`${heading(g.support)}${contact(lang,g.support)}<section class="faq"><h2>${esc(g.support.faqTitle)}</h2>${g.support.questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>` });
     file = route(lang, `${game}/privacy`);
-    page({ lang, file, kind:'privacy', game, title:`${config.games[game].name} · ${g.privacy.title}`, description:g.privacy.description, noindex:!config.legalReviewComplete, body:legal(lang,file,g.privacy,info.policyUpdated || config.updated) });
+    page({ lang, file, kind:'privacy', game, title:`${config.games[game].name} · ${g.privacy.title}`, description:g.privacy.description, noindex:!(info.legalReviewComplete ?? config.legalReviewComplete), body:legal(lang,file,g.privacy,info.policyUpdated || config.updated,info.legalReviewComplete ?? config.legalReviewComplete) });
   }
 }
 // The old live URL has always meant Push Burst. Keep a full readable policy at it,

@@ -135,6 +135,7 @@ for lang in ('','ko/'):
 for lang in ('','ko/'):
     k = (ROOT/f'{lang}knock-dash/privacy/index.html').read_text()
     check(CONFIG['games']['knock-dash']['packageName'] in k, 'Knock Dash app identity')
+    check('review-note' not in k and 'noindex' not in k.split('</head>')[0], 'Knock Dash policy is published as reviewed')
     for term in ('Unity Gaming Services','Engine Diagnostics','Unity Mobile Notifications'):
         check(term in k, f'Knock Dash disclosure: {term}')
     check(f'datetime="{CONFIG["games"]["knock-dash"]["policyUpdated"]}"' in k, 'Knock Dash policy date')

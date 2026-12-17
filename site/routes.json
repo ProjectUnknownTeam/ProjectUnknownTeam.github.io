@@ -109,7 +109,7 @@
     "lang": "en",
     "kind": "privacy",
     "game": "knock-dash",
-    "noindex": true
+    "noindex": false
   },
   {
     "file": "ko/index.html",
@@ -221,6 +221,6 @@
     "lang": "ko",
     "kind": "privacy",
     "game": "knock-dash",
-    "noindex": true
+    "noindex": false
   }
 ]
