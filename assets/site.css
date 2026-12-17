@@ -84,6 +84,7 @@ html[lang='ko'] .eyebrow { letter-spacing: .06em; font-size: .88rem; }
 .hero-art.icon { padding: 25px; }
 .hero-art.icon:before { background: #dfeaf8; inset: 6%; }
 .hero-art.icon img { width: min(100%, 400px); margin-inline: auto; border-radius: 25%; transform: rotate(-4deg); }
+.hero-art.knock:before { background: #e4f8b8; inset: 14% 4% 6% 4%; }
 .availability { margin: 18px 0 0; color: var(--muted); font-weight: 650; }
 .hero .small { margin: 22px 0 0; }
 .small { font-size: .9rem; color: var(--muted); line-height: 1.7; }
