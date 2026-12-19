@@ -34,7 +34,7 @@ export function content({ operator, email, packageName, base }) {
           ['03', 'Today’s Building.', 'Everyone gets the same building and song each day. Try as often as you like; your best run of the day goes on the ranking.'],
           ['04', 'Keep the streak going.', 'Play Today’s Building on consecutive days to build a streak, and share a result card of the floors you lit up.']
         ],
-        note: 'Portrait play · One-button controls · Korean, English, Japanese, Traditional Chinese · No ads or in-app purchases',
+        note: 'Portrait play · One-button controls · Korean, English, Japanese, Traditional Chinese',
         supportTitle: 'Off the beat?', supportBody: 'Get help with timing, Today’s Building, rankings, notifications or privacy.', supportLink: 'Visit support',
         playStore: 'Get it on Google Play', appStore: 'Download on the App Store'
       },
@@ -93,7 +93,7 @@ export function content({ operator, email, packageName, base }) {
           ['03', '오늘의 아파트.', '날마다 모두가 같은 아파트, 같은 곡에 도전해요. 몇 번이든 다시 할 수 있고 그날 최고 기록이 순위에 올라요.'],
           ['04', '연속 기록을 이어가요.', '날마다 오늘의 아파트를 하면 연속 기록이 쌓여요. 불 켠 창문으로 그린 결과 카드를 친구에게 공유해 보세요.']
         ],
-        note: '세로 화면 · 원버튼 조작 · 한국어·영어·일본어·번체 중국어 · 광고와 인앱 구매 없음',
+        note: '세로 화면 · 원버튼 조작 · 한국어·영어·일본어·번체 중국어',
         supportTitle: '박자가 어긋났나요?', supportBody: '타이밍, 오늘의 아파트, 순위, 알림과 개인정보에 관한 도움말을 확인하세요.', supportLink: '고객지원 바로 가기',
         playStore: 'Google Play에서 다운로드', appStore: 'App Store에서 다운로드'
       },
