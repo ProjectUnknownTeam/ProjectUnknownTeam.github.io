@@ -34,7 +34,7 @@ Push Burst, Waddle Rush, Sky Spell Duel, Knock Dash(똑똑튀)의 게임 소개�
 
 ## 출시 전 확정 사항
 
-현재 법률 페이지는 **게시 전 검토 초안**이며 noindex입니다. 예외: Knock Dash 개인정보처리방침은 게임별 `games.knock-dash.legalReviewComplete`(운영자 확인, 2026-12-17)로 검토 안내 없이 공개·색인됩니다. 다른 게임에는 영향이 없습니다. 기능 사실은 로컬 코드와 제공자 공식 문서를 기준으로 작성했습니다. `legalReviewComplete` 또는 `supportRetentionConfirmed`를 검사를 통과시키기 위해 임의로 켜지 마세요.
+현재 법률 페이지는 **게시 전 검토 초안**이며 noindex입니다. 예외: Knock Dash 개인정보처리방침은 게임별 `games.knock-dash.legalReviewComplete`(운영자 확인, 2026-12-19)로 검토 안내 없이 공개·색인됩니다. 다른 게임에는 영향이 없습니다. 기능 사실은 로컬 코드와 제공자 공식 문서를 기준으로 작성했습니다. `legalReviewComplete` 또는 `supportRetentionConfirmed`를 검사를 통과시키기 위해 임의로 켜지 마세요.
 
 운영자는 실제 지원 이메일 삭제 절차(현재 제안: 문의·후속 대응에 필요한 기간만 보관), 배포 국가별 개인정보·미성년자·국외 이전 고지와 실제 스토어 신고를 확인해야 합니다. 두 게임의 Unity IAP 5.4, AdMob/UMP, Game Center/Play Games를 포함했습니다. Waddle Rush 상품/게임 서비스는 아직 콘솔 미등록이며 소개·정책은 해당 출시 후보 기능을 설명합니다. 실제 구매·복원·계정·SDK 네트워크 처리 검증은 등록 후 별도입니다. 13+는 목표 이용 연령이며 자동 나이 검증이나 스토어 등급이 아닙니다.
 
