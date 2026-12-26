@@ -88,7 +88,7 @@
     "lang": "en",
     "kind": "privacy",
     "game": "sky-spell-duel",
-    "noindex": true
+    "noindex": false
   },
   {
     "file": "knock-dash/index.html",
@@ -200,7 +200,7 @@
     "lang": "ko",
     "kind": "privacy",
     "game": "sky-spell-duel",
-    "noindex": true
+    "noindex": false
   },
   {
     "file": "ko/knock-dash/index.html",

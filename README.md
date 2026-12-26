@@ -10,7 +10,7 @@ Push Burst, Waddle Rush, Sky Spell Duel, Knock Dash(똑똑튀)의 게임 소개�
 | 지원 | https://projectunknownteam.github.io/push-burst/support/ | https://projectunknownteam.github.io/waddle-rush/support/ | https://projectunknownteam.github.io/sky-spell-duel/support/ | https://projectunknownteam.github.io/knock-dash/support/ |
 | 개인정보 | https://projectunknownteam.github.io/push-burst/privacy/ | https://projectunknownteam.github.io/waddle-rush/privacy/ | https://projectunknownteam.github.io/sky-spell-duel/privacy/ | https://projectunknownteam.github.io/knock-dash/privacy/ |
 
-공통 약관: https://projectunknownteam.github.io/terms/ (현재 Push Burst·Waddle Rush만 적용 대상). Sky Spell Duel·Knock Dash는 스토어 링크가 없어 출시 준비 문구를 표시하며, 개인정보처리방침 수정일은 `config.json`의 `policyUpdated`를 사용합니다. 한국어는 도메인 다음에 `/ko/`를 붙입니다. `app-ads.txt`는 도메인 루트에 유지합니다.
+공통 약관: https://projectunknownteam.github.io/terms/ (현재 Push Burst·Waddle Rush만 적용 대상). Knock Dash는 스토어 링크가 없어 출시 준비 문구를 표시합니다. Sky Spell Duel·Knock Dash의 개인정보처리방침 수정일은 `config.json`의 `policyUpdated`를 사용합니다. 한국어는 도메인 다음에 `/ko/`를 붙입니다. `app-ads.txt`는 도메인 루트에 유지합니다.
 
 기존 `/privacy.html`은 Push Burst 방침 전문을 계속 제공합니다. 자동 이동·JavaScript에 의존하지 않습니다. 이전 앱의 링크는 깨지지 않으며 다음 Push Burst 업데이트 때 새 URL을 사용할 수 있습니다. 루트 `/`는 두 게임의 허브입니다. 앱 식별자·연락처·데이터 처리 대상이 명확하도록 개인정보 페이지는 게임별로 구분하고 공통 처리 조항은 소스로 공유합니다.
 
@@ -34,7 +34,7 @@ Push Burst, Waddle Rush, Sky Spell Duel, Knock Dash(똑똑튀)의 게임 소개�
 
 ## 출시 전 확정 사항
 
-현재 법률 페이지는 **게시 전 검토 초안**이며 noindex입니다. 예외: Knock Dash 개인정보처리방침은 게임별 `games.knock-dash.legalReviewComplete`(운영자 확인, 2026-12-19)로 검토 안내 없이 공개·색인됩니다. 다른 게임에는 영향이 없습니다. 기능 사실은 로컬 코드와 제공자 공식 문서를 기준으로 작성했습니다. `legalReviewComplete` 또는 `supportRetentionConfirmed`를 검사를 통과시키기 위해 임의로 켜지 마세요.
+현재 법률 페이지는 **게시 전 검토 초안**이며 noindex입니다. 예외: Knock Dash(운영자 확인, 2026-12-19)와 Sky Spell Duel(운영자 요청, 2026-12-26) 개인정보처리방침은 게임별 `games.<id>.legalReviewComplete`로 검토 안내 없이 공개·색인됩니다. 다른 게임에는 영향이 없습니다. 기능 사실은 로컬 코드와 제공자 공식 문서를 기준으로 작성했습니다. `legalReviewComplete` 또는 `supportRetentionConfirmed`를 검사를 통과시키기 위해 임의로 켜지 마세요.
 
 운영자는 실제 지원 이메일 삭제 절차(현재 제안: 문의·후속 대응에 필요한 기간만 보관), 배포 국가별 개인정보·미성년자·국외 이전 고지와 실제 스토어 신고를 확인해야 합니다. 두 게임의 Unity IAP 5.4, AdMob/UMP, Game Center/Play Games를 포함했습니다. Waddle Rush 상품/게임 서비스는 아직 콘솔 미등록이며 소개·정책은 해당 출시 후보 기능을 설명합니다. 실제 구매·복원·계정·SDK 네트워크 처리 검증은 등록 후 별도입니다. 13+는 목표 이용 연령이며 자동 나이 검증이나 스토어 등급이 아닙니다.
 

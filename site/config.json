@@ -35,11 +35,14 @@
     "sky-spell-duel": {
       "name": "Sky Spell Duel",
       "packageName": "com.projectunknown.skyspell",
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.projectunknown.skyspell",
+      "appStore": "https://apps.apple.com/app/id6836591659",
       "asset": "sky-spell",
-      "policyUpdated": "2026-12-04",
+      "policyUpdated": "2026-12-26",
       "genre": [
         "Action"
-      ]
+      ],
+      "legalReviewComplete": true
     },
     "knock-dash": {
       "name": "Knock Dash",

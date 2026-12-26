@@ -128,7 +128,8 @@ for lang in ('','ko/'):
 for lang in ('','ko/'):
     s = (ROOT/f'{lang}sky-spell-duel/privacy/index.html').read_text()
     check(CONFIG['games']['sky-spell-duel']['packageName'] in s, 'Sky Spell app identity')
-    for term in ('AdMob','UMP','Unity In-App Purchasing','Epic Online Services','App Tracking Transparency' if not lang else '앱 추적 투명성'):
+    check('review-note' not in s and 'noindex' not in s.split('</head>')[0], 'Sky Spell policy is published as reviewed')
+    for term in ('AdMob','UMP','Google Analytics for Firebase','Unity In-App Purchasing','Epic Online Services','App Tracking Transparency' if not lang else '앱 추적 투명성'):
         check(term in s, f'Sky Spell disclosure: {term}')
     check(f'datetime="{CONFIG["games"]["sky-spell-duel"]["policyUpdated"]}"' in s, 'Sky Spell policy date')
     check('Game Center' not in s and 'Google Play Games' not in s, 'Sky Spell has no platform leaderboards')
