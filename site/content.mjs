@@ -1,3 +1,4 @@
+import { gunstorm } from './gunstorm.mjs';
 import { applyPlatformDisclosures } from './platform-disclosures.mjs';
 import { content as waddleContent } from './waddle-content.mjs';
 import { content as skySpellContent } from './sky-spell-content.mjs';
@@ -155,7 +156,13 @@ export function makeContent(config) {
     terms.sections.splice(4, 0, ['purchases', en ? 'Purchases and cosmetics' : '구매와 외형 아이템', common[lang].termsPurchases]);
     common[lang].terms = terms;
   }
-  const result = { common, games: { 'push-burst': push, 'waddle-rush': waddle, 'sky-spell-duel': sky, 'knock-dash': knock } };
+  const gs = gunstorm(config, structuredClone(waddle));
+  for (const lang of ['ko','en']) {
+    common[lang].home.gunstormType = gs[lang].home.eyebrow;
+    common[lang].home.gunstormBody = gs[lang].home.intro;
+    common[lang].privacy.gunstorm = gs[lang].privacy.description;
+  }
+  const result = { common, games: { 'push-burst': push, 'waddle-rush': waddle, 'sky-spell-duel': sky, 'knock-dash': knock, gunstorm: gs } };
   applyPlatformDisclosures(result);
   return result;
 }

@@ -112,6 +112,27 @@
     "noindex": false
   },
   {
+    "file": "gunstorm/index.html",
+    "lang": "en",
+    "kind": "home",
+    "game": "gunstorm",
+    "noindex": false
+  },
+  {
+    "file": "gunstorm/support/index.html",
+    "lang": "en",
+    "kind": "support",
+    "game": "gunstorm",
+    "noindex": false
+  },
+  {
+    "file": "gunstorm/privacy/index.html",
+    "lang": "en",
+    "kind": "privacy",
+    "game": "gunstorm",
+    "noindex": false
+  },
+  {
     "file": "ko/index.html",
     "lang": "ko",
     "kind": "home",
@@ -221,6 +242,27 @@
     "lang": "ko",
     "kind": "privacy",
     "game": "knock-dash",
+    "noindex": false
+  },
+  {
+    "file": "ko/gunstorm/index.html",
+    "lang": "ko",
+    "kind": "home",
+    "game": "gunstorm",
+    "noindex": false
+  },
+  {
+    "file": "ko/gunstorm/support/index.html",
+    "lang": "ko",
+    "kind": "support",
+    "game": "gunstorm",
+    "noindex": false
+  },
+  {
+    "file": "ko/gunstorm/privacy/index.html",
+    "lang": "ko",
+    "kind": "privacy",
+    "game": "gunstorm",
     "noindex": false
   }
 ]

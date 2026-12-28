@@ -54,6 +54,17 @@
         "Rhythm"
       ],
       "legalReviewComplete": true
+    },
+    "gunstorm": {
+      "name": "GUNSTORM: BREAKWATER",
+      "packageName": "com.projectunknown.breakwaterrun",
+      "asset": "gunstorm",
+      "policyUpdated": "2026-12-29",
+      "genre": [
+        "Action",
+        "Arcade"
+      ],
+      "policyPublished": true
     }
   },
   "marketingUpdated": "2026-10-31"

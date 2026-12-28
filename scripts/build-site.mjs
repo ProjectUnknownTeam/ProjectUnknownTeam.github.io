@@ -20,7 +20,7 @@ function write(file, value) { const target = path.join(root, file); fs.mkdirSync
 function anchor(file, target, text, extra = '') { return `<a href="${esc(relative(file, target))}"${extra}>${text}</a>`; }
 const gameAsset = id => config.games[id].asset;
 // Hub label keys in common[lang].home and common[lang].privacy.
-const labelKey = { 'push-burst':'push', 'waddle-rush':'waddle', 'sky-spell-duel':'sky', 'knock-dash':'knock' };
+const labelKey = { 'push-burst':'push', 'waddle-rush':'waddle', 'sky-spell-duel':'sky', 'knock-dash':'knock', gunstorm:'gunstorm' };
 // Hero art: Waddle and Knock Dash have full character illustrations; the others show their app icon.
 const heroArt = id => id === 'waddle-rush' ? { src:'assets/waddle-penguin.png', size:1280, style:'' } : id === 'knock-dash' ? { src:'assets/knock-dash-hero.png', size:1280, style:' knock' } : { src:`assets/${gameAsset(id)}-icon.png`, size:512, style:id === 'push-burst' ? ' push' : ' icon' };
 
@@ -135,7 +135,7 @@ for (const lang of languages) {
     file = route(lang, `${game}/support`);
     page({ lang, file, kind:'support', game, title:`${config.games[game].name} · ${c.nav.support}`, description:g.support.description, body:`${heading(g.support)}${contact(lang,g.support)}<section class="faq"><h2>${esc(g.support.faqTitle)}</h2>${g.support.questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>` });
     file = route(lang, `${game}/privacy`);
-    page({ lang, file, kind:'privacy', game, title:`${config.games[game].name} · ${g.privacy.title}`, description:g.privacy.description, noindex:!(info.legalReviewComplete ?? config.legalReviewComplete), body:legal(lang,file,g.privacy,info.policyUpdated || config.updated,info.legalReviewComplete ?? config.legalReviewComplete) });
+    page({ lang, file, kind:'privacy', game, title:`${config.games[game].name} · ${g.privacy.title}`, description:g.privacy.description, noindex:!(info.policyPublished ?? info.legalReviewComplete ?? config.legalReviewComplete), body:legal(lang,file,g.privacy,info.policyUpdated || config.updated,info.policyPublished ?? info.legalReviewComplete ?? config.legalReviewComplete) });
   }
 }
 // The old live URL has always meant Push Burst. Keep a full readable policy at it,
