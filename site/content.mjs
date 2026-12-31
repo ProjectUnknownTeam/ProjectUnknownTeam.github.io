@@ -1,3 +1,4 @@
+import { lostMemory } from './lost-memory.mjs';
 import { gunstorm } from './gunstorm.mjs';
 import { applyPlatformDisclosures } from './platform-disclosures.mjs';
 import { content as waddleContent } from './waddle-content.mjs';
@@ -157,12 +158,16 @@ export function makeContent(config) {
     common[lang].terms = terms;
   }
   const gs = gunstorm(config, structuredClone(waddle));
+  const lost = lostMemory(config, waddle);
   for (const lang of ['ko','en']) {
+    common[lang].home.lostType = lost[lang].home.eyebrow;
+    common[lang].home.lostBody = lost[lang].home.intro;
+    common[lang].privacy.lost = lost[lang].privacy.description;
     common[lang].home.gunstormType = gs[lang].home.eyebrow;
     common[lang].home.gunstormBody = gs[lang].home.intro;
     common[lang].privacy.gunstorm = gs[lang].privacy.description;
   }
-  const result = { common, games: { 'push-burst': push, 'waddle-rush': waddle, 'sky-spell-duel': sky, 'knock-dash': knock, gunstorm: gs } };
+  const result = { common, games: { 'push-burst': push, 'waddle-rush': waddle, 'sky-spell-duel': sky, 'knock-dash': knock, gunstorm: gs, 'lost-memory': lost } };
   applyPlatformDisclosures(result);
   return result;
 }

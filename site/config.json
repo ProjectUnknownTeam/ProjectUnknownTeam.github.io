@@ -65,6 +65,17 @@
         "Arcade"
       ],
       "policyPublished": true
+    },
+    "lost-memory": {
+      "name": "Lost Memory: Forgotten Stars",
+      "packageName": "com.projectunknown.lostmemory",
+      "asset": "lost-memory",
+      "policyUpdated": "2026-12-31",
+      "policyPublished": true,
+      "genre": [
+        "Role-playing",
+        "Strategy"
+      ]
     }
   },
   "marketingUpdated": "2026-10-31"

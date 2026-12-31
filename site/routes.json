@@ -133,6 +133,27 @@
     "noindex": false
   },
   {
+    "file": "lost-memory/index.html",
+    "lang": "en",
+    "kind": "home",
+    "game": "lost-memory",
+    "noindex": false
+  },
+  {
+    "file": "lost-memory/support/index.html",
+    "lang": "en",
+    "kind": "support",
+    "game": "lost-memory",
+    "noindex": false
+  },
+  {
+    "file": "lost-memory/privacy/index.html",
+    "lang": "en",
+    "kind": "privacy",
+    "game": "lost-memory",
+    "noindex": false
+  },
+  {
     "file": "ko/index.html",
     "lang": "ko",
     "kind": "home",
@@ -263,6 +284,27 @@
     "lang": "ko",
     "kind": "privacy",
     "game": "gunstorm",
+    "noindex": false
+  },
+  {
+    "file": "ko/lost-memory/index.html",
+    "lang": "ko",
+    "kind": "home",
+    "game": "lost-memory",
+    "noindex": false
+  },
+  {
+    "file": "ko/lost-memory/support/index.html",
+    "lang": "ko",
+    "kind": "support",
+    "game": "lost-memory",
+    "noindex": false
+  },
+  {
+    "file": "ko/lost-memory/privacy/index.html",
+    "lang": "ko",
+    "kind": "privacy",
+    "game": "lost-memory",
     "noindex": false
   }
 ]
